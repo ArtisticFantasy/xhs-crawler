@@ -113,8 +113,8 @@ async def qr_code_login(page):
 
 
 async def login(context):
+    report_process("正在登录小红书...")
     if context.pages:
-        report_process("使用现有浏览器配置文件登录...")
         page = context.pages[0]
     else:
         page = await context.new_page()
