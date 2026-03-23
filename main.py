@@ -4,15 +4,24 @@ from login import login
 from search import search
 from crawl import crawl_one
 from report import *
-import json
+import json, sys
 
 USER_DATA_DIR = "./browser_profile"
+
+def get_user_agent():
+    if sys.platform == "darwin":
+        return "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    elif sys.platform == "win32":
+        return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    else:
+        return "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
 async def main():
     async with async_playwright() as p:
         context = await p.chromium.launch_persistent_context(
             user_data_dir=USER_DATA_DIR,
-            headless=True
+            headless=True,
+            user_agent=get_user_agent()
         )
         await login(context)
         
