@@ -72,7 +72,7 @@ class NotesListener(ResponseListener):
                     "time": publish_time,
                     "xsec_token": item["xsec_token"],
                     "image_urls": image_urls,
-                    "like_count": note_card.get('interact_info', {}).get('liked_count', 0),
+                    "like_count": int(note_card.get('interact_info', {}).get('liked_count', 0))
                 })
 
                 msg = f"搜索笔记中（共{len(self.notes_list)}条）最新时间: {publish_time}..."

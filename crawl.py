@@ -235,8 +235,8 @@ async def crawl_one(context, note):
         "title": result['title'],
         "content": result['content'],
         "image_urls": note['image_urls'],
-        "comments": result['comments'],
         "like_count": note['like_count'],
+        "comments": result['comments'],
         "note_url": note_url
     }
 
